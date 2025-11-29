@@ -1,0 +1,68 @@
+{
+  "geometry2d": {
+    "walls": [
+      {
+        "id": "wall_1",
+        "from": [0.0, 0.0],
+        "to": [1.0, 0.0],
+        "thickness": 0.25,
+        "role": "bearing"
+      },
+      {
+        "id": "wall_2",
+        "from": [1.0, 0.0],
+        "to": [1.0, 1.0],
+        "thickness": 0.25,
+        "role": "bearing"
+      },
+      {
+        "id": "wall_3",
+        "from": [0.0, 1.0],
+        "to": [1.0, 1.0],
+        "thickness": 0.25,
+        "role": "bearing"
+      },
+      {
+        "id": "wall_4",
+        "from": [0.0, 0.0],
+        "to": [0.0, 1.0],
+        "thickness": 0.25,
+        "role": "bearing"
+      },
+      {
+        "id": "wall_5",
+        "from": [0.5, 0.0],
+        "to": [0.5, 0.5],
+        "thickness": 0.12,
+        "role": "partition"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room_1",
+        "name": "гостиная",
+        "type": "living_room",
+        "polygon": [[0.0, 0.0], [0.5, 0.0], [0.5, 0.5], [0.0, 0.5]]
+      },
+      {
+        "id": "room_2",
+        "name": "спальня",
+        "type": "bedroom",
+        "polygon": [[0.5, 0.0], [1.0, 0.0], [1.0, 0.5], [0.5, 0.5]]
+      },
+      {
+        "id": "room_3",
+        "name": "кухня",
+        "type": "kitchen",
+        "polygon": [[0.0, 0.5], [0.5, 0.5], [0.5, 1.0], [0.0, 1.0]]
+      },
+      {
+        "id": "room_4",
+        "name": "ванная",
+        "type": "bathroom",
+        "polygon": [[0.5, 0.5], [1.0, 0.5], [1.0, 1.0], [0.5, 1.0]]
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,299 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Floor Plan Schema",
+  "description": "Schema for floor plan data representation",
+  "type": "object",
+  "required": ["meta", "geometry2d", "geometry3d", "objects", "constraints", "interaction"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["schema_version", "source_type", "input_format", "units", "normalized", "scale"],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "example": "1.0"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": ["floorplan_image"]
+        },
+        "input_format": {
+          "type": "string",
+          "enum": ["png", "jpg", "pdf"]
+        },
+        "units": {
+          "type": "string",
+          "enum": ["meters"]
+        },
+        "normalized": {
+          "type": "boolean"
+        },
+        "scale": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "geometry2d": {
+      "type": "object",
+      "required": ["bounds", "walls", "openings", "rooms"],
+      "properties": {
+        "bounds": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[min_x, min_y, max_x, max_y]"
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "role", "from", "to", "thickness", "floor"],
+            "properties": {
+              "id": {"type": "string"},
+              "role": {
+                "type": "string",
+                "enum": ["bearing", "partition"]
+              },
+              "from": {
+                "type": "array",
+                "items": {"type": "number"},
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "to": {
+                "type": "array",
+                "items": {"type": "number"},
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "thickness": {"type": "number"},
+              "floor": {"type": "integer"},
+              "ui": {
+                "type": "object",
+                "properties": {
+                  "can_delete": {"type": "boolean"},
+                  "highlight_color": {"type": "string"}
+                }
+              }
+            }
+          }
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "wall_id", "position", "width"],
+            "properties": {
+              "id": {"type": "string"},
+              "type": {
+                "type": "string",
+                "enum": ["door", "window"]
+              },
+              "wall_id": {"type": "string"},
+              "position": {"type": "number"},
+              "width": {"type": "number"},
+              "swing": {
+                "type": "string",
+                "enum": ["left", "right"]
+              }
+            }
+          }
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "type", "polygon", "floor"],
+            "properties": {
+              "id": {"type": "string"},
+              "name": {"type": "string"},
+              "type": {
+                "type": "string",
+                "enum": ["living_room", "bedroom", "kitchen", "bathroom", "hallway", "other"]
+              },
+              "polygon": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {"type": "number"},
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 3
+              },
+              "floor": {"type": "integer"}
+            }
+          }
+        }
+      }
+    },
+    "geometry3d": {
+      "type": "object",
+      "required": ["defaults", "walls", "floors", "ceilings"],
+      "properties": {
+        "defaults": {
+          "type": "object",
+          "properties": {
+            "wall_height": {"type": "number"},
+            "floor_thickness": {"type": "number"},
+            "ceiling_thickness": {"type": "number"}
+          }
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "from", "to", "height", "thickness", "role"],
+            "properties": {
+              "id": {"type": "string"},
+              "from": {
+                "type": "array",
+                "items": {"type": "number"},
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "to": {
+                "type": "array",
+                "items": {"type": "number"},
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "height": {"type": "number"},
+              "thickness": {"type": "number"},
+              "material": {"type": "string"},
+              "role": {
+                "type": "string",
+                "enum": ["bearing", "partition"]
+              }
+            }
+          }
+        },
+        "floors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "level", "polygon", "height"],
+            "properties": {
+              "id": {"type": "string"},
+              "level": {"type": "integer"},
+              "polygon": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {"type": "number"},
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 3
+              },
+              "height": {"type": "number"},
+              "material": {"type": "string"}
+            }
+          }
+        },
+        "ceilings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "level", "height", "polygon"],
+            "properties": {
+              "id": {"type": "string"},
+              "level": {"type": "integer"},
+              "height": {"type": "number"},
+              "polygon": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {"type": "number"},
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name", "position", "rotation_deg", "size", "floor"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"type": "string"},
+          "name": {"type": "string"},
+          "position": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "rotation_deg": {"type": "number"},
+          "size": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "floor": {"type": "integer"},
+          "can_delete": {"type": "boolean"},
+          "room_id": {"type": "string"}
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["bearing_walls", "warnings", "notes_for_user"],
+      "properties": {
+        "bearing_walls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["wall_id", "reason"],
+            "properties": {
+              "wall_id": {"type": "string"},
+              "reason": {"type": "string"}
+            }
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "notes_for_user": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "required": ["expected_user_commands_example"],
+      "properties": {
+        "expected_user_commands_example": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["command", "payload"],
+            "properties": {
+              "command": {
+                "type": "string",
+                "enum": ["add_object", "delete_object", "move_object", "modify_wall"]
+              },
+              "payload": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

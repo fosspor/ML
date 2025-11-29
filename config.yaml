@@ -1,0 +1,73 @@
+model:
+  # Архитектура модели
+  backbone: "resnet50"  # resnet50, efficientnet-b3, mobilenet-v3
+  num_classes: 10  # стены, двери, окна, комнаты, мебель и т.д.
+  
+  # Параметры обучения (оптимизировано для RTX 3050 Laptop 4GB)
+  batch_size: 2  # Для RTX 3050 Laptop (4GB) оптимально 2-3
+  learning_rate: 0.001
+  num_epochs: 100
+  weight_decay: 0.0001
+  
+  # Оптимизации для RTX 3050 Laptop (4GB VRAM)
+  mixed_precision: true  # ОБЯЗАТЕЛЬНО для экономии памяти (float16 вместо float32)
+  gradient_accumulation_steps: 4  # Эффективный batch = 2 * 4 = 8 (компенсирует маленький batch)
+  use_torch_compile: false  # Отключено для экономии памяти на RTX 3050
+  
+  # Детекция
+  detection:
+    confidence_threshold: 0.5
+    nms_threshold: 0.4
+    max_detections: 1000
+
+data:
+  # Пути к данным
+  train_dir: "data/train"
+  val_dir: "data/val"
+  test_dir: "data/test"
+  
+  # Предобработка (оптимизировано для RTX 3050 Laptop 4GB)
+  image_size: [512, 512]  # Для 4GB VRAM оптимально 512x512 (можно попробовать 768x768)
+  normalize: true
+  augment: true
+  
+  # Оптимизации производительности (для RTX 3050 Laptop)
+  cache_masks: true  # Кэшировать предобработанные маски (ускоряет загрузку)
+  preload_images: false  # НЕ включать для экономии памяти на 4GB GPU
+  
+  # Аугментация
+  augmentation:
+    rotation: 15
+    flip_horizontal: true
+    flip_vertical: false
+    brightness: 0.2
+    contrast: 0.2
+
+geometry:
+  # Нормализация координат
+  normalized_bounds: [0.0, 0.0, 1.0, 1.0]
+  
+  # Стандартные размеры
+  default_wall_height: 2.7
+  default_floor_thickness: 0.2
+  default_ceiling_thickness: 0.2
+  
+  # Классификация стен
+  bearing_wall_thickness_threshold: 0.2  # метры
+  partition_wall_thickness_threshold: 0.15
+
+output:
+  # Путь для сохранения моделей
+  model_dir: "models"
+  checkpoint_dir: "checkpoints"
+  
+  # Валидация JSON
+  validate_json: true
+  schema_path: "floorplan_schema.json"
+
+inference:
+  # Параметры инференса (оптимизировано для RTX 3050 Laptop)
+  device: "auto"  # auto, cuda, cpu (auto = автоматический выбор, приоритет CUDA)
+  batch_size: 1  # Для 4GB VRAM оптимально 1-2
+  post_process: true
+

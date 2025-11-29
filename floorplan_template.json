@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "source_type": "floorplan_image",
+    "input_format": "png",
+    "units": "meters",
+    "normalized": true,
+    "scale": 1.0,
+    "notes": "Краткое текстовое описание планировки и важных особенностей"
+  },
+  "geometry2d": {
+    "bounds": [0.0, 0.0, 1.0, 1.0],
+    "walls": [
+      {
+        "id": "wall_1",
+        "role": "bearing",
+        "from": [0.0, 0.0],
+        "to": [1.0, 0.0],
+        "thickness": 0.25,
+        "floor": 1,
+        "ui": {
+          "can_delete": false,
+          "highlight_color": "#FF0000"
+        }
+      },
+      {
+        "id": "wall_2",
+        "role": "partition",
+        "from": [0.5, 0.0],
+        "to": [0.5, 0.5],
+        "thickness": 0.12,
+        "floor": 1,
+        "ui": {
+          "can_delete": true,
+          "highlight_color": "#888888"
+        }
+      }
+    ],
+    "openings": [
+      {
+        "id": "door_1",
+        "type": "door",
+        "wall_id": "wall_2",
+        "position": 0.3,
+        "width": 0.9,
+        "swing": "left"
+      }
+    ],
+    "rooms": [
+      {
+        "id": "room_1",
+        "name": "гостиная",
+        "type": "living_room",
+        "polygon": [[0.0, 0.0], [0.5, 0.0], [0.5, 0.5], [0.0, 0.5]],
+        "floor": 1
+      }
+    ]
+  },
+  "geometry3d": {
+    "defaults": {
+      "wall_height": 2.7,
+      "floor_thickness": 0.2,
+      "ceiling_thickness": 0.2
+    },
+    "walls": [
+      {
+        "id": "wall_1",
+        "from": [0.0, 0.0, 0.0],
+        "to": [1.0, 0.0, 0.0],
+        "height": 2.7,
+        "thickness": 0.25,
+        "material": "concrete",
+        "role": "bearing"
+      }
+    ],
+    "floors": [
+      {
+        "id": "floor_1",
+        "level": 1,
+        "polygon": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
+        "height": 0.2,
+        "material": "default_floor"
+      }
+    ],
+    "ceilings": [
+      {
+        "id": "ceiling_1",
+        "level": 1,
+        "height": 2.7,
+        "polygon": [[0.0, 0.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]]
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "obj_1",
+      "type": "sofa",
+      "name": "диван",
+      "position": [0.2, 0.2],
+      "rotation_deg": 0,
+      "size": [2.0, 0.9, 0.9],
+      "floor": 1,
+      "can_delete": true,
+      "room_id": "room_1"
+    },
+    {
+      "id": "obj_2",
+      "type": "table",
+      "name": "обеденный стол",
+      "position": [0.3, 0.3],
+      "rotation_deg": 90,
+      "size": [1.6, 0.8, 0.75],
+      "floor": 1,
+      "can_delete": true,
+      "room_id": "room_1"
+    }
+  ],
+  "constraints": {
+    "bearing_walls": [
+      {
+        "wall_id": "wall_1",
+        "reason": "Толстая внешняя стена по контуру здания. Несущая стена, удаление запрещено."
+      }
+    ],
+    "warnings": [],
+    "notes_for_user": [
+      "Несущие стены выделены красным и не могут быть удалены.",
+      "Мебель можно свободно добавлять, перемещать и удалять, не нарушая конструкции здания."
+    ]
+  },
+  "interaction": {
+    "expected_user_commands_example": [
+      {
+        "command": "add_object",
+        "payload": {
+          "type": "bed",
+          "room_id": "room_1",
+          "position": [0.4, 0.4],
+          "rotation_deg": 0
+        }
+      },
+      {
+        "command": "delete_object",
+        "payload": {
+          "id": "obj_1"
+        }
+      }
+    ]
+  }
+}
+

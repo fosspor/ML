@@ -1,0 +1,21 @@
+# Минимальные зависимости для работы проекта
+# Используйте этот файл, если возникают проблемы с компиляцией scipy/scikit-learn
+
+# Основные зависимости для обработки изображений
+opencv-python>=4.8.0
+pillow>=10.0.0
+numpy>=1.24.0
+jsonschema>=4.19.0
+shapely>=2.0.0
+pyyaml>=6.0
+
+# Vision-Language Models (LLM) - БЕЗ ОБУЧЕНИЯ
+openai>=1.0.0  # Для GPT-4V
+anthropic>=0.18.0  # Для Claude
+
+# Минимальные зависимости для обучения
+tqdm>=4.66.0
+
+# PyTorch устанавливается отдельно:
+# pip install torch torchvision torchaudio
+
